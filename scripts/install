@@ -49,7 +49,7 @@ ynh_config_add --template=".env" --destination="$install_dir/source/.env"
 #=================================================
 ynh_script_progression "Building the app..."
 chown -R $app:$app $install_dir
-
+src_version=$(ynh_app_upstream_version)
 pushd "$install_dir/source"
     ynh_script_progression "Installing the app..."
 
@@ -57,7 +57,7 @@ pushd "$install_dir/source"
 
     ynh_script_progression "Building the app..."
 
-    ynh_exec_as_app env NODE_OPTIONS="--max-old-space-size=4096" TURBO_TELEMETRY_DISABLED=1 NEXT_PUBLIC_VERSION=$(ynh_app_uptream_version) pnpm build
+    ynh_exec_as_app env NODE_OPTIONS="--max-old-space-size=4096" TURBO_TELEMETRY_DISABLED=1 NEXT_PUBLIC_VERSION=$src_version pnpm build
 
     ynh_script_progression "Running DB migrations of the app..."
 
