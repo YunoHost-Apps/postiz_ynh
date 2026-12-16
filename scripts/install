@@ -48,22 +48,21 @@ ynh_config_add --template=".env" --destination="$install_dir/source/.env"
 # INSTALL POSTIZ
 #=================================================
 ynh_script_progression "Building the app..."
+chown -R $app:$app $install_dir
 
 pushd "$install_dir/source"
     ynh_script_progression "Installing the app..."
 
-    ynh_exec_as_app NODE_OPTIONS="--max-old-space-size=4096" pnpm install 
+    ynh_exec_as_app env NODE_OPTIONS="--max-old-space-size=4096" pnpm install 
 
     ynh_script_progression "Building the app..."
 
-    ynh_exec_as_app NODE_OPTIONS="--max-old-space-size=4096" TURBO_TELEMETRY_DISABLED=1 pnpm build
+    ynh_exec_as_app env NODE_OPTIONS="--max-old-space-size=4096" TURBO_TELEMETRY_DISABLED=1 NEXT_PUBLIC_VERSION=$(ynh_app_uptream_version) pnpm build
 
     ynh_script_progression "Running DB migrations of the app..."
 
     ynh_exec_as_app pnpm run prisma-db-push
 popd
-
-chown -R $app:$app $install_dir
 
 #=================================================
 # SYSTEM CONFIGURATION
