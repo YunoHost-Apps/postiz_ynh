@@ -6,7 +6,7 @@ After=network.target
 Type=simple
 User=__APP__
 Group=__APP__
-ExecStart=__INSTALL_DIR__/temporal/temporal server start-dev --db-filename __INSTALL_DIR__/temporal/temporal.db --log-format json --log-level warn
+ExecStart=__INSTALL_DIR__/source/temporal/temporal server start-dev --db-filename __INSTALL_DIR__/source/temporal/temporal.db --log-format json --log-level warn
 Restart=on-failure
 RestartSec=5
 

@@ -7,7 +7,7 @@ Requires=postiz-temporal.service
 Type=simple
 User=__APP__
 Group=__APP__
-WorkingDirectory=__INSTALL_DIR__/
+WorkingDirectory=__INSTALL_DIR__/source/
 Environment="PATH=__PATH_WITH_NODEJS__"
 EnvironmentFile=__INSTALL_DIR__/.env
 ExecStart=__NODEJS_DIR__/pnpm run start:prod:orchestrator
