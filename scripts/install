@@ -25,7 +25,7 @@ ynh_script_progression "Setting up source files..."
 ynh_setup_source --dest_dir="$install_dir/source"
 
 # Download and extract temporal
-ynh_setup_source --source_id="temporal" --dest_dir="$install_dir/source/temporal"
+ynh_setup_source --source_id="temporal" --dest_dir="$install_dir/temporal"
 
 #=================================================
 # INSTALL DEPENDENCIES
