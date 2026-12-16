@@ -32,10 +32,10 @@ ynh_setup_source --source_id="temporal" --dest_dir="$install_dir/temporal"
 #=================================================
 ynh_script_progression "Installing dependencies..."
 
-PNPM_VERSION=$(sed -n 's/.*"packageManager":\s*"pnpm@\([^"]*\)".*/\1/p' $install_dir/package.json)
+# PNPM_VERSION=$(sed -n 's/.*"packageManager":\s*"pnpm@\([^"]*\)".*/\1/p' $install_dir/package.json)
 npm install --global corepack@latest
 corepack enable pnpm
-corepack use pnpm@${PNPM_VERSION}
+corepack use pnpm@latest-10
 
 #=================================================
 # APP INITIAL CONFIGURATION
