@@ -6,7 +6,7 @@ id = "postiz"
 name = "Postiz"
 description.en = "The ultimate agentic social media scheduling tool"
 description.fr = "L'outil ultime de planification agentique des réseaux sociaux"
-version = "2.26.4~ynh1"
+version = "2.30.0~ynh1"
 
 maintainers = ["CodeShakingSheep"]
 
@@ -61,8 +61,8 @@ ram.runtime = "2048M"
     [resources.sources]
 
     [resources.sources.main]
-    url = "https://github.com/gitroomhq/postiz-app/archive/refs/tags/v2.26.4.tar.gz"
-    sha256 = "05a5206417954bc6bf7a4a1fc3dce1becef4353a414531ac69d95ce79e2f7602"
+    url = "https://github.com/gitroomhq/postiz-app/archive/refs/tags/v2.30.0.tar.gz"
+    sha256 = "7871277e7080fadedfa5e1c85c65af80356bc891f1d79824fbc87324ed4257ec"
     autoupdate.strategy = "latest_github_release"
 
     [resources.sources.temporal]
